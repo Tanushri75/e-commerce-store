@@ -1,0 +1,1 @@
+ALTER TABLE orders RENAME COLUMN gateway_payment_id TO gateway_order_id;

@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: e-commerce-monolith
+  datasource:
+    url: jdbc:postgresql://localhost:5432/store_api
+    username: postgres
+    password: Tanushri@123
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+  config:
+    import:
+      - optional:file:.env[.properties]
+  jwt:
+    secret: ${JWT_SECRET}
+    accessTokenExpiration: 300 #5m
+    refreshTokenExpiration: 86400 #1d
+#  flyway:
+#    enabled: true
+#    locations: classpath:db/migration
+razorpay:
+  key-id: ${RAZORPAY_KEY_ID}
+  key-secret: ${RAZORPAY_KEY_SECRET}
+  webhook-secret: ${WEBHOOK_SECRET}
