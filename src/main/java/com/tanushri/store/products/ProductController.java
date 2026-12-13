@@ -1,5 +1,6 @@
 package com.tanushri.store.products;
 
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -37,14 +38,14 @@ public class ProductController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ProductDto> getProduct(@PathVariable Long id){
+    public ResponseEntity<ProductDto> getProduct(@PathVariable(name = "id") Long id){
         return productRepository.findById(id)
                 .map(product -> ResponseEntity.ok(productMapper.toDto(product)))
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @PostMapping
-    public ResponseEntity<ProductDto> createProduct(@RequestBody RegisterProductRequest productRequest,
+    public ResponseEntity<ProductDto> createProduct(@Valid @RequestBody RegisterProductRequest productRequest,
                                                     UriComponentsBuilder uriBuilder){
         Category category = categoryRepository.findById(productRequest.getCategoryId()).orElse(null);
         if(category == null)
@@ -57,7 +58,9 @@ public class ProductController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Void> updateProduct(@PathVariable Long id, @RequestBody UpdateProductRequest request){
+    public ResponseEntity<Void> updateProduct(
+            @PathVariable(name = "id") Long id,
+            @Valid @RequestBody UpdateProductRequest request){
         Product product = productRepository.findById(id)
                 .orElse(null);
         Category category = categoryRepository.findById(request.getCategoryId()).orElse(null);
@@ -73,7 +76,7 @@ public class ProductController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteProduct(@PathVariable Long id){
+    public ResponseEntity<Void> deleteProduct(@PathVariable(name = "id") Long id){
         Product product = productRepository.findById(id).orElse(null);
         if(Objects.nonNull(product)){
             productRepository.delete(product);

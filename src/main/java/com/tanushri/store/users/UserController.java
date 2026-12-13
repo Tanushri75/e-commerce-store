@@ -29,7 +29,8 @@ public class UserController {
 
     @PreAuthorize("hasRole('ADMIN')")
     @GetMapping
-    public ResponseEntity<List<UserDto>> getAllUsers(@RequestParam(required = false, defaultValue = "", name = "sort") String sortBy) {
+    public ResponseEntity<List<UserDto>> getAllUsers(
+            @RequestParam(required = false, defaultValue = "", name = "sort") String sortBy) {
         Set<String> validSortFields = Set.of("id", "name", "email");
         if(!validSortFields.contains(sortBy))
             sortBy = "name";
@@ -44,20 +45,22 @@ public class UserController {
 
     @PreAuthorize("hasRole('ADMIN') or #id == authentication.principal")
     @PutMapping("/{id}")
-    public UserDto updateUser(@PathVariable(name = "id") Long id, @RequestBody UpdateUserRequest userRequest){
+    public UserDto updateUser(@PathVariable(name = "id") Long id, @Valid @RequestBody UpdateUserRequest userRequest){
         return userService.update(id, userRequest);
     }
 
     @PreAuthorize("hasRole('ADMIN') or #id == authentication.principal")
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteUser(@PathVariable Long id){
+    public ResponseEntity<Void> deleteUser(@PathVariable(name = "id") Long id){
         userService.delete(id);
         return ResponseEntity.noContent().build();
     }
 
     @PreAuthorize("hasRole('ADMIN') or #id == authentication.principal")
     @PostMapping("/{id}/change-password")
-    public ResponseEntity<?> updatePassword(@PathVariable Long id, @RequestBody ChangePasswordRequest request) {
+    public ResponseEntity<?> updatePassword(
+            @PathVariable(name = "id") Long id,
+            @Valid @RequestBody ChangePasswordRequest request) {
         try {
             userService.updatePassword(id, request);
             return ResponseEntity.accepted().build();
