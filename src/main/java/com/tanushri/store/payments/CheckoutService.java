@@ -7,7 +7,7 @@ import com.tanushri.store.carts.CartEmptyException;
 import com.tanushri.store.carts.CartNotFoundException;
 import com.tanushri.store.carts.CartRepository;
 import com.tanushri.store.orders.OrderRepository;
-import com.tanushri.store.orders.OrderStatus;
+import com.tanushri.store.orders.PaymentStatus;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -45,7 +45,7 @@ public class CheckoutService {
             throw e;
         }
 
-        // tx 2 : attach the payment id and clear the cart
+        // tx 2 : attach the gateway order id and clear the cart
         tx.executeWithoutResult(status -> {
             var managed = orderRepository.findById(order.getId()).orElseThrow();
             managed.setGatewayOrderId(gatewayOrder.id());
@@ -63,6 +63,6 @@ public class CheckoutService {
     private void markFailed(Long orderId) {
         tx.executeWithoutResult(status ->
                 orderRepository.findById(orderId)
-                        .ifPresent(o -> o.setStatus(OrderStatus.FAILED)));
+                        .ifPresent(o -> o.setStatus(PaymentStatus.FAILED)));
     }
 }

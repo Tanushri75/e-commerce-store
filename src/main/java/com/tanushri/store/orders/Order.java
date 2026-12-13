@@ -27,7 +27,7 @@ public class Order {
 
     @Column(name = "status")
     @Enumerated(EnumType.STRING)
-    private OrderStatus status;
+    private PaymentStatus status;
 
     @Column(name = "created_at", insertable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -44,7 +44,7 @@ public class Order {
     public static Order fromCart(Cart cart, User customer){
         Order order = new Order();
         order.setCustomer(customer);
-        order.setStatus(OrderStatus.PENDING);
+        order.setStatus(PaymentStatus.PENDING);
         order.setTotalPrice(cart.getTotalPrice());
 
         cart.getCartItems().forEach(item -> {
@@ -56,7 +56,7 @@ public class Order {
     }
 
     public boolean isPlacedBy(User customer){
-        return this.customer.equals(customer);
+        return this.customer.getId().equals(customer.getId());
     }
 
 }

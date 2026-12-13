@@ -1,7 +1,7 @@
 package com.tanushri.store.payments;
 
 import com.tanushri.store.orders.OrderRepository;
-import com.tanushri.store.orders.OrderStatus;
+import com.tanushri.store.orders.PaymentStatus;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -19,9 +19,9 @@ public class PaymentWebhookService {
     @Transactional
     public void handle(WebhookRequest request) {
         paymentGateway.parseWebhook(request).ifPresent(result -> {
-            var allowedFrom = result.status() == OrderStatus.PAID
-                    ? List.of(OrderStatus.PENDING, OrderStatus.FAILED)   // a retry can succeed after a failure
-                    : List.of(OrderStatus.PENDING);
+            var allowedFrom = result.status() == PaymentStatus.PAID
+                    ? List.of(PaymentStatus.PENDING, PaymentStatus.FAILED)   // a retry can succeed after a failure
+                    : List.of(PaymentStatus.PENDING);
 
             int updated = orderRepository.updateStatus(
                     result.gatewayOrderId(), result.status(), allowedFrom);

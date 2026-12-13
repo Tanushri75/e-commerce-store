@@ -1,6 +1,6 @@
 package com.tanushri.store.orders;
 
-public enum OrderStatus {
+public enum PaymentStatus {
     PENDING,
     PAID,
     FAILED,

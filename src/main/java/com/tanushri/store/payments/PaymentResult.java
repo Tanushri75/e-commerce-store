@@ -1,6 +1,6 @@
 package com.tanushri.store.payments;
 
-import com.tanushri.store.orders.OrderStatus;
+import com.tanushri.store.orders.PaymentStatus;
 
-public record PaymentResult(String gatewayOrderId, String gatewayPaymentId, OrderStatus status) {
+public record PaymentResult(String gatewayOrderId, String gatewayPaymentId, PaymentStatus status) {
 }

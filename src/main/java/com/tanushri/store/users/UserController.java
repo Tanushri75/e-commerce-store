@@ -63,7 +63,7 @@ public class UserController {
             return ResponseEntity.accepted().build();
         }
         catch (AccessDeniedException exception){
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(exception.getMessage());
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(exception.getMessage());
         }
     }
 }

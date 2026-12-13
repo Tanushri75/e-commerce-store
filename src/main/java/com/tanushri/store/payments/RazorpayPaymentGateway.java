@@ -3,7 +3,7 @@ package com.tanushri.store.payments;
 import com.razorpay.RazorpayClient;
 import com.razorpay.RazorpayException;
 import com.razorpay.Utils;
-import com.tanushri.store.orders.OrderStatus;
+import com.tanushri.store.orders.PaymentStatus;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.json.JSONObject;
@@ -53,9 +53,9 @@ public class RazorpayPaymentGateway implements PaymentGateway{
         }
 
         var json = new JSONObject(request.getPayload());
-        OrderStatus status = switch (json.optString("event")) {
-            case "payment.captured" -> OrderStatus.PAID;
-            case "payment.failed"   -> OrderStatus.FAILED;
+        PaymentStatus status = switch (json.optString("event")) {
+            case "payment.captured" -> PaymentStatus.PAID;
+            case "payment.failed"   -> PaymentStatus.FAILED;
             default -> null;
         };
         if (status == null)

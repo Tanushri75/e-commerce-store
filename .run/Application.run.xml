@@ -1,7 +1,10 @@
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="Application" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <envs>
+      <env name="DB_PASSWORD" value="Tanushri@123" />
+    </envs>
     <module name="e-commerce-monolith" />
-    <option name="SPRING_BOOT_MAIN_CLASS" value="com.tanushri.store.StoreApplication" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="com.tanushri.store.App" />
     <method v="2">
       <option name="Make" enabled="true" />
     </method>

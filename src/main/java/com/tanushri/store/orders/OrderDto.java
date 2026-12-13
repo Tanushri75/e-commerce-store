@@ -10,7 +10,7 @@ import java.util.List;
 @Data
 public class OrderDto {
     private Long id;
-    private OrderStatus status;
+    private PaymentStatus status;
     private LocalDateTime createdAt;
     private List<OrderItemDto> items = new ArrayList<>();
     private BigDecimal totalPrice = BigDecimal.ZERO;
