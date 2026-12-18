@@ -18,7 +18,7 @@
     <description>e-commerce-store</description>
 
     <properties>
-        <java.version>25</java.version>
+        <java.version>17</java.version>
         <mapstruct.version>1.6.3</mapstruct.version>
         <jwt.version>0.12.6</jwt.version>
         <app.version>1.0.0</app.version>
