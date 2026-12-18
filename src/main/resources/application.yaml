@@ -1,13 +1,6 @@
 spring:
   application:
-    name: e-commerce-monolith
-  datasource:
-    url: jdbc:postgresql://localhost:5432/store_api
-    username: postgres
-    password: ${DB_PASSWORD}
-  jpa:
-    hibernate:
-      ddl-auto: validate
+    name: e-commerce-store
   config:
     import:
       - optional:file:.env[.properties]
@@ -15,6 +8,8 @@ spring:
     secret: ${JWT_SECRET}
     accessTokenExpiration: 900 #15m
     refreshTokenExpiration: 604800 #7d
+  profiles:
+    active: dev
 razorpay:
   key-id: ${RAZORPAY_KEY_ID}
   key-secret: ${RAZORPAY_KEY_SECRET}

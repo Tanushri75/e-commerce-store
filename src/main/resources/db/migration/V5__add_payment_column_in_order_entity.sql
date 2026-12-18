@@ -1,1 +1,1 @@
-ALTER TABLE orders ADD COLUMN payment_order_id VARCHAR(255) NULL;
+ALTER TABLE orders ADD COLUMN gateway_payment_id VARCHAR(255) NULL;

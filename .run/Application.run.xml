@@ -3,7 +3,7 @@
     <envs>
       <env name="DB_PASSWORD" value="Tanushri@123" />
     </envs>
-    <module name="e-commerce-monolith" />
+    <module name="e-commerce-store" />
     <option name="SPRING_BOOT_MAIN_CLASS" value="com.tanushri.store.App" />
     <method v="2">
       <option name="Make" enabled="true" />
